@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>原石估值 - 免费翡翠原石在线评估</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    background: #f5f0eb;
+    color: #2c2c2c;
+    min-height: 100vh;
+  }
+
+  .page { display: none; width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
+  .page.active { display: block; }
+
+  /* ===== 页面1：首页 ===== */
+  #page-home {
+    background: linear-gradient(180deg, #1a2a1a 0%, #2d4a2d 45%, #f5f0eb 100%);
+    padding-bottom: 40px;
+  }
+  .home-header {
+    padding: 60px 24px 32px;
+    text-align: center;
+    color: #fff;
+  }
+  .home-header .icon { font-size: 64px; margin-bottom: 16px; display: block; }
+  .home-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; letter-spacing: 2px; }
+  .home-header .subtitle { font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+
+  .upload-area {
+    background: #fff;
+    border-radius: 16px;
+    margin: 0 20px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .upload-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #c9a84c, #b8942e);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 12px rgba(185,148,46,0.3);
+    letter-spacing: 1px;
+  }
+  .upload-btn:active { transform: scale(0.97); }
+  .upload-btn .sub-text { display: block; font-size: 12px; font-weight: 400; margin-top: 4px; opacity: 0.8; }
+
+  .upload-hint { font-size: 13px; color: #999; margin-top: 12px; }
+  .upload-hint span { color: #c9a84c; font-weight: 600; }
+
+  .hidden-file-input { display: none; }
+  .preview-area {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .preview-area .thumb {
+    width: 80px; height: 80px; border-radius: 10px; object-fit: cover;
+    border: 2px solid #e5ddd5;
+  }
+
+  .cases-section { margin: 24px 20px 0; }
+  .cases-section .section-title { font-size: 14px; color: #666; margin-bottom: 12px; font-weight: 500; }
+  .cases-scroll {
+    display: flex; gap: 12px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; padding-bottom: 8px;
+  }
+  .cases-scroll::-webkit-scrollbar { display: none; }
+  .case-card {
+    min-width: 200px; background: #fff; border-radius: 12px;
+    padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .case-card .price-in { font-size: 13px; color: #999; }
+  .case-card .price-out { font-size: 18px; color: #c0392b; font-weight: 700; }
+  .case-card .price-out .arrow { color: #27ae60; margin: 0 4px; }
+  .case-card .tag {
+    display: inline-block; font-size: 11px; color: #fff;
+    background: #27ae60; border-radius: 4px; padding: 2px 8px; margin-top: 6px;
+  }
+  .home-footer { text-align: center; padding: 20px; font-size: 12px; color: #aaa; margin-top: 24px; }
+
+  /* ===== 页面2：上传成功+引导留资 ===== */
+  #page-submitted {
+    background: linear-gradient(180deg, #1a2a1a 0%, #2d4a2d 50%, #f5f0eb 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 40px 24px; text-align: center;
+  }
+  .success-icon {
+    width: 72px; height: 72px; background: #27ae60; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: #fff; margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(39,174,96,0.3);
+  }
+  .success-title { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .success-desc { font-size: 14px; color: rgba(255,255,255,0.75); margin-bottom: 32px; line-height: 1.6; }
+
+  .form-box {
+    background: #fff; border-radius: 16px; padding: 28px 24px;
+    width: 100%; box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+  .form-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .form-box .form-desc { font-size: 13px; color: #999; margin-bottom: 20px; line-height: 1.5; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px; }
+  .form-group label .optional { font-weight: 400; color: #999; font-size: 12px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 14px 16px; border: 1.5px solid #e5ddd5;
+    border-radius: 10px; font-size: 15px; outline: none;
+    transition: border-color 0.2s; background: #faf8f6; -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: #c9a84c; background: #fff; }
+  .form-group select {
+    background: #faf8f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23999' d='M6 8L0 0h12z'/%3E%3C/svg%3E") no-repeat right 16px center;
+    padding-right: 40px;
+  }
+  .submit-btn {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, #c9a84c, #b8942e); color: #fff;
+    border: none; border-radius: 12px; font-size: 17px; font-weight: 600;
+    cursor: pointer; transition: transform 0.2s; letter-spacing: 1px; margin-top: 4px;
+  }
+  .submit-btn:active { transform: scale(0.97); }
+  .form-footer { text-align: center; font-size: 12px; color: #bbb; margin-top: 14px; }
+
+  /* ===== 页面3：提交成功 ===== */
+  #page-success {
+    background: linear-gradient(180deg, #1a2a1a 0%, #2d4a2d 50%, #f5f0eb 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 40px 24px; text-align: center;
+  }
+  .qrcode-box {
+    background: #fff; border-radius: 16px; padding: 30px;
+    width: 100%; max-width: 280px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    margin-top: 12px;
+  }
+  .qrcode-placeholder {
+    width: 180px; height: 180px; background: #f5f0eb; border-radius: 12px;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 48px;
+  }
+  .qrcode-box .qrcode-label { font-size: 13px; color: #333; font-weight: 600; }
+  .qrcode-box .qrcode-sub { font-size: 12px; color: #999; margin-top: 4px; }
+  .qrcode-box .wechat-id {
+    margin-top: 12px; padding: 10px; background: #f5f0eb; border-radius: 8px;
+    font-size: 14px; color: #333; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .qrcode-box .wechat-id .copy-btn {
+    font-size: 12px; color: #c9a84c; font-weight: 600; cursor: pointer;
+    padding: 4px 10px; border: 1px solid #c9a84c; border-radius: 6px; background: transparent;
+  }
+  .go-home-btn {
+    margin-top: 32px; padding: 14px 40px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px; color: #fff; font-size: 15px; cursor: pointer;
+  }
+  .go-home-btn:active { background: rgba(255,255,255,0.25); }
+</style>
+</head>
+<body>
+
+<!-- ===== 页面1：首页 ===== -->
+<div id="page-home" class="page active">
+  <div class="home-header">
+    <span class="icon">💎</span>
+    <h1>原石估值</h1>
+    <div class="subtitle">拍照上传 · 免费评估 · 顾问一对一服务</div>
+  </div>
+
+  <div class="upload-area">
+    <button class="upload-btn" onclick="triggerUpload()">
+      📸 拍照或上传原石照片
+      <span class="sub-text">多角度拍摄评估更准确</span>
+    </button>
+    <input type="file" id="fileInput" class="hidden-file-input" accept="image/*" multiple onchange="handleUpload(event)">
+    <div class="preview-area" id="previewArea"></div>
+    <div class="upload-hint">已服务 <span>12,684</span> 位原石爱好者</div>
+  </div>
+
+  <div class="cases-section">
+    <div class="section-title">🔥 近期增值案例</div>
+    <div class="cases-scroll">
+      <div class="case-card">
+        <div class="price-in">入手价 2,000</div>
+        <div class="price-out"><span class="arrow">➜</span> 8,500</div>
+        <span class="tag">增值 325%</span>
+      </div>
+      <div class="case-card">
+        <div class="price-in">入手价 8,000</div>
+        <div class="price-out"><span class="arrow">➜</span> 35,000</div>
+        <span class="tag">增值 337%</span>
+      </div>
+      <div class="case-card">
+        <div class="price-in">入手价 15,000</div>
+        <div class="price-out"><span class="arrow">➜</span> 42,000</div>
+        <span class="tag">增值 180%</span>
+      </div>
+      <div class="case-card">
+        <div class="price-in">入手价 500</div>
+        <div class="price-out"><span class="arrow">➜</span> 3,200</div>
+        <span class="tag">增值 540%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-footer">© 原石估值 · 免费服务 · 无需下载</div>
+</div>
+
+<!-- ===== 页面2：上传成功 → 留资表单 ===== -->
+<div id="page-submitted" class="page">
+  <div class="success-icon">✓</div>
+  <div class="success-title">照片已收到！</div>
+  <div class="success-desc">专属顾问将在24小时内为您出具详细评估报告<br>请留下联系方式，以便我们为您推送结果</div>
+
+  <div class="form-box">
+    <h3>📩 免费获取估值报告</h3>
+    <div class="form-desc">专业顾问一对一服务，提供详细评估及变现建议</div>
+
+    <div class="form-group">
+      <label>联系方式 <span class="optional">（必填）</span></label>
+      <input type="text" id="phoneInput" placeholder="输入手机号" style="margin-bottom:10px;">
+      <input type="text" id="wechatInput" placeholder="或输入微信号">
+    </div>
+
+    <div class="form-group">
+      <label>原石购买价格 <span class="optional">（必填 · 元）</span></label>
+      <input type="number" id="priceInput" placeholder="例如：2000" min="0" style="margin-bottom:0;">
+    </div>
+
+    <div class="form-group">
+      <label>预期出售价格区间 <span class="optional">（选填）</span></label>
+      <select id="expectSelect">
+        <option value="">请选择（选填）</option>
+        <option value="1">5,000元以下</option>
+        <option value="2">5,000 ~ 20,000元</option>
+        <option value="3">20,000 ~ 50,000元</option>
+        <option value="4">50,000 ~ 100,000元</option>
+        <option value="5">100,000元以上</option>
+      </select>
+    </div>
+
+    <button class="submit-btn" onclick="submitLeads()">✅ 立即提交 · 免费评估</button>
+    <div class="form-footer">我们承诺不会泄露您的个人信息</div>
+  </div>
+</div>
+
+<!-- ===== 页面3：提交成功 ===== -->
+<div id="page-success" class="page">
+  <div class="success-icon">✓</div>
+  <div class="success-title">提交成功！</div>
+  <div class="success-desc">我们已经收到您的评估申请<br>专属顾问稍后通过企微联系您</div>
+
+  <div class="qrcode-box">
+    <div class="qrcode-placeholder">📱</div>
+    <div class="qrcode-label">长按识别添加顾问</div>
+    <div class="qrcode-sub">或复制微信号添加，优先获取报告</div>
+    <div class="wechat-id">
+      <span>yuanshi_888</span>
+      <span class="copy-btn" onclick="copyWechat()">复制</span>
+    </div>
+  </div>
+
+  <button class="go-home-btn" onclick="goHome()">🏠 继续评估下一块</button>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function triggerUpload() {
+  document.getElementById('fileInput').click();
+}
+
+function handleUpload(e) {
+  const files = e.target.files;
+  if (!files.length) return;
+  // 显示缩略图
+  const previewArea = document.getElementById('previewArea');
+  previewArea.innerHTML = '';
+  for (let i = 0; i < Math.min(files.length, 3); i++) {
+    const img = document.createElement('img');
+    img.className = 'thumb';
+    img.src = URL.createObjectURL(files[i]);
+    previewArea.appendChild(img);
+  }
+  // 直接跳转到留资页
+  setTimeout(() => showPage('page-submitted'), 600);
+}
+
+function submitLeads() {
+  const phone = document.getElementById('phoneInput').value.trim();
+  const wechat = document.getElementById('wechatInput').value.trim();
+  const price = document.getElementById('priceInput').value.trim();
+
+  if (!phone && !wechat) {
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = '⚠️ 请至少填写手机号或微信号';
+    btn.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+    setTimeout(() => {
+      btn.innerHTML = '✅ 立即提交 · 免费评估';
+      btn.style.background = 'linear-gradient(135deg, #c9a84c, #b8942e)';
+    }, 2000);
+    return;
+  }
+  if (!price) {
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = '⚠️ 请填写原石购买价格';
+    btn.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+    setTimeout(() => {
+      btn.innerHTML = '✅ 立即提交 · 免费评估';
+      btn.style.background = 'linear-gradient(135deg, #c9a84c, #b8942e)';
+    }, 2000);
+    return;
+  }
+  // 收集数据（演示用，实际部署时这里会提交到后端）
+  console.log('提交数据:', {
+    联系方式: phone || wechat,
+    原石购买价格: price,
+    预期出售价格: document.getElementById('expectSelect').value
+  });
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = '⏳ 提交中...';
+  btn.disabled = true;
+  setTimeout(() => showPage('page-success'), 800);
+}
+
+function copyWechat() {
+  const text = 'yuanshi_888';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = '✓ 已复制';
+      setTimeout(() => { btn.textContent = '复制'; }, 2000);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ 已复制';
+    setTimeout(() => { btn.textContent = '复制'; }, 2000);
+  }
+}
+
+function goHome() { showPage('page-home'); }
+</script>
+</body>
+</html>
